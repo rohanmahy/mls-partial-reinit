@@ -1,6 +1,6 @@
 ---
 title: "The PartialReInit Proposal type for the Messaging Layer Security (MLS) protocol"
-abbrev: "TODO - Abbreviation"
+abbrev: "MLS PartialReInit"
 category: info
 
 docname: draft-mahy-mls-partial-reinit-latest
@@ -38,7 +38,7 @@ informative:
 
 --- abstract
 
-TODO Abstract
+This document defines a new MLS proposal type like the ReInit proposal, but that allows the omission of clients when there is not a suitable KeyPackage available.
 
 
 --- middle
@@ -69,6 +69,11 @@ struct {
 } PartialReInit;
 ~~~
 
+The ratchet tree of the new group will contain all the original clients of the old group, except for the clients with the leaf indexes in `removed_leaf_indexes`.
+The `leaf_index` of each remaining client shifts to left to take the place of any removed leaves.
+
+> Note that a ReInit or PartialReInit of a large group will initially result in a ratchet tree full of unmerged leaves. Clients should send a Commit with UpdatePath to rebuild the parent .
+
 # Security Considerations {#security}
 
 TODO Security
@@ -76,7 +81,17 @@ TODO Security
 
 # IANA Considerations {#iana}
 
-TODO IANA
+This document requests the addition of a new MLS Protocol Type under the heading of "Messaging Layer Security".
+RFC EDITOR: Please replace XXXX throughout with the RFC number assigned to this
+document
+
+The `partial_reinit` MLS Proposal Type is used to migrate to a new group, noting specific clients that were omitted.
+
+* Value: 0x000F (suggested)
+* Name: partial_reinit
+* Recommended: Y
+* External: Y
+* Path Required: N
 
 
 --- back
