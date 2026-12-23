@@ -7,7 +7,7 @@
 <title>The PartialReInit Proposal type for the Messaging Layer Security (MLS) protocol</title>
 <meta content="Rohan Mahy" name="author">
 <meta content="
-       TODO Abstract 
+       This document defines a new MLS proposal type like the ReInit proposal, but that allows the omission of clients when there is not a suitable KeyPackage available. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="reinit" name="keyword">
@@ -1043,7 +1043,7 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">TODO - Abbreviation</td>
+<td class="center">MLS PartialReInit</td>
 <td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
@@ -1078,7 +1078,7 @@ svg {
 <h1 id="title">The PartialReInit Proposal type for the Messaging Layer Security (MLS) protocol</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">TODO Abstract<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This document defines a new MLS proposal type like the ReInit proposal, but that allows the omission of clients when there is not a suitable KeyPackage available.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1212,6 +1212,13 @@ struct {
 } PartialReInit;
 </pre><a href="#section-3-1" class="pilcrow">¶</a>
 </div>
+<p id="section-3-2">The ratchet tree of the new group will contain all the original clients of the old group, except for the clients with the leaf indexes in <code>removed_leaf_indexes</code>.
+The <code>leaf_index</code> of each remaining client shifts to left to take the place of any removed leaves.<a href="#section-3-2" class="pilcrow">¶</a></p>
+<ul class="normal ulEmpty">
+<li class="normal ulEmpty" id="section-3-3.1">
+          <p id="section-3-3.1.1">Note that a ReInit or PartialReInit of a large group will initially result in a ratchet tree full of unmerged leaves. Clients should send a Commit with UpdatePath to rebuild the parent .<a href="#section-3-3.1.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="security">
@@ -1227,7 +1234,27 @@ struct {
       <h2 id="name-iana-considerations">
 <a href="#section-5" class="section-number selfRef">5. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-5-1">TODO IANA<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-1">This document requests the addition of a new MLS Protocol Type under the heading of "Messaging Layer Security".
+RFC EDITOR: Please replace XXXX throughout with the RFC number assigned to this
+document<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2">The <code>partial_reinit</code> MLS Proposal Type is used to migrate to a new group, noting specific clients that were omitted.<a href="#section-5-2" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-5-3.1">
+          <p id="section-5-3.1.1">Value: 0x000F (suggested)<a href="#section-5-3.1.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-5-3.2">
+          <p id="section-5-3.2.1">Name: partial_reinit<a href="#section-5-3.2.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-5-3.3">
+          <p id="section-5-3.3.1">Recommended: Y<a href="#section-5-3.3.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-5-3.4">
+          <p id="section-5-3.4.1">External: Y<a href="#section-5-3.4.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-5-3.5">
+          <p id="section-5-3.5.1">Path Required: N<a href="#section-5-3.5.1" class="pilcrow">¶</a></p>
+</li>
+      </ul>
 </section>
 </div>
 <div id="sec-normative-references">
